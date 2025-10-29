@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-equipos-sonido",
+    "nombre": "Parlante Portátil",
+    "descripcion": "Altavoz portátil con conexión Bluetooth.",
+    "imagenes": [
+      "assets/img/equipos-sonido/ejemplo-equipos-sonido/img1.svg"
+    ]
+  }
+]
+

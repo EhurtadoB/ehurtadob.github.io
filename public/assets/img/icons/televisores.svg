@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Televisores">
+  <rect width="256" height="256" rx="24" fill="#06aeef"/>
+  <g fill="#fff">
+    <rect x="48" y="64" width="160" height="96" rx="10"/>
+    <rect x="92" y="168" width="72" height="12" rx="3"/>
+  </g>
+  <text x="50%" y="230" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18">Televisores</text>
+</svg>
+

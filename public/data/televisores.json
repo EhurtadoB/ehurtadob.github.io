@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-televisores",
+    "nombre": "Televisor HD",
+    "descripcion": "Pantalla HD de demostración.",
+    "imagenes": [
+      "assets/img/televisores/ejemplo-televisores/img1.svg"
+    ]
+  }
+]
+

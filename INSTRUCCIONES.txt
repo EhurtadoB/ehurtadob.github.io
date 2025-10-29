@@ -1,0 +1,443 @@
+Actúa como un generador de proyectos web. Crea un sitio estático con HTML + CSS (Bootstrap 5 por CDN) + JavaScript (ES Modules), preparado para ser compilado con Vite y desplegado en GitHub Pages como Project Site. El resultado debe incluir código completo, estructura de carpetas, scripts de npm, configuración de Vite, workflow de GitHub Actions, y un README con instrucciones claras.
+
+1) Identidad y lineamientos generales
+
+Nombre de la tienda: CELL Y VARIEDADES L Y S
+
+Slogan: Servicio técnico celular, papelería y fotocopias
+
+Paleta base:
+
+Primario: #06aeef
+
+Secundario: #eb2690
+
+Whatsapp CTA (todos los productos): https://wa.me/573244765664?text=Cordial%20saludo,%20me%20interesa%20el%20producto%20<NOMBRE_URL_ENCODED>
+
+SEO/Accesibilidad mínimos:
+
+lang="es" en <html>
+
+alt en todas las imágenes de producto
+
+aria-label="Buscar productos" en el buscador del navbar
+
+Bootstrap: usar CDN de Bootstrap 5 (CSS y JS).
+
+100% responsive.
+
+Sin precios en la UI en ningún lugar.
+
+2) Restricciones y modelo de datos
+
+Sin backend y sin base de datos.
+
+Los datos de productos residen en archivos JSON estáticos (uno por categoría), servidos desde el mismo proyecto.
+
+Estructura de cada producto en JSON:
+
+{
+  "id": "slug-unico-asignado-manualmente",
+  "nombre": "Nombre del producto",
+  "descripcion": "Descripción breve o extendida.",
+  "imagenes": [
+    "assets/img/<categoria>/<slug>/img1.jpg",
+    "assets/img/<categoria>/<slug>/img2.jpg"
+  ]
+}
+
+
+El usuario asignará manualmente los id (slug) y mantendrá los JSON actualizados.
+
+Categorías y archivos JSON (un archivo por categoría):
+
+cargadores.json
+
+celulares.json
+
+accesorios-celulares.json
+
+computadores.json
+
+aires-acondicionados.json
+
+televisores.json
+
+equipos-sonido.json
+
+otros.json
+
+3) Páginas y rutas
+
+Genera tres páginas:
+
+Home → index.html
+
+Navbar con buscador global (presente en todas las páginas) y menú Categorías.
+
+Hero con nombre de la tienda y slogan.
+
+Carrusel “Novedades”: mostrar el último producto añadido en cada JSON (asume que el último elemento del array es el más reciente). Si una categoría está vacía, omite.
+
+Sección de categorías con tarjetas y CTA “Ver todo” que lleva a resultados por categoría (ver resultados.html?cat=<categoria>).
+
+Footer con información básica de la tienda.
+
+Resultados / Listado → resultados.html
+
+Debe servir dos modos (excluyentes):
+
+Búsqueda global: resultados.html?q=<texto>&page=<n>
+
+Listado por categoría: resultados.html?cat=<categoria>&page=<n>
+
+Mostrar productos en grid de tarjetas, paginados a 10 por página.
+
+Orden alfabético por nombre (fijo).
+
+Búsqueda global: al primer uso del buscador, cargar bajo demanda todos los JSON, construir un índice en memoria (simple, por subcadena, normalizando acentos) y filtrar en el cliente.
+
+Controles de paginación (Anterior / Siguiente), reflejando page en la URL.
+
+Si q y cat no existen simultáneamente, prioriza q si está presente; si no hay parámetros válidos, muestra mensaje y CTA para volver al Home.
+
+Detalle de producto → producto.html?cat=<categoria>&id=<slug>
+
+Cargar solo el JSON de la categoría indicada.
+
+Buscar producto por id (slug).
+
+Renderizar nombre, descripción, galería de imágenes (miniaturas + imagen principal), y botón de compra que abre WhatsApp con el mensaje personalizado (URL encoded) usando el nombre del producto.
+
+Si no se encuentra el producto o faltan parámetros, mostrar estado “No encontrado” + enlace de retorno.
+
+Buscador (común en todas las páginas)
+
+Un <form> en el navbar que redirige a resultados.html?q=<texto> al enviar.
+
+Normalizar acentos y usar búsqueda por subcadena (case-insensitive).
+
+4) Estructura del proyecto
+
+Crea la siguiente estructura (usa Vite como bundler, pero sirve JSON e imágenes desde public/ para que estén disponibles tal cual):
+
+/ (raíz)
+├─ package.json
+├─ vite.config.js
+├─ index.html                (Home)
+├─ resultados.html           (Listado / Búsqueda)
+├─ producto.html             (Detalle de producto)
+├─ /public
+│  ├─ /data
+│  │  ├─ cargadores.json
+│  │  ├─ celulares.json
+│  │  ├─ accesorios-celulares.json
+│  │  ├─ computadores.json
+│  │  ├─ aires-acondicionados.json
+│  │  ├─ televisores.json
+│  │  ├─ equipos-sonido.json
+│  │  └─ otros.json
+│  └─ /assets
+│     └─ /img
+│        └─ (subcarpetas por categoría y slug; incluir imágenes de ejemplo)
+├─ /src
+│  ├─ /css
+│  │  └─ theme.css
+│  └─ /js
+│     ├─ config.js           (constantes de rutas, categorías, colores, nombre tienda)
+│     ├─ utils.js            (helpers: qs, qsa, getParam, encode, stripAccents, paginate, etc.)
+│     ├─ fetchers.js         (carga de JSON: fetchCategoria, fetchTodasCategorias concurrente)
+│     ├─ search.js           (índice en memoria + búsqueda por subcadena normalizada)
+│     ├─ render.js           (renderizadores: cards, paginación, carrusel, galería)
+│     ├─ navbar.js           (inyectar navbar + buscador en todas las páginas)
+│     ├─ home.js             (lógica de index.html: carrusel “últimos”, rejilla de categorías)
+│     ├─ resultados.js       (listado + paginado + modo q/cat)
+│     └─ producto.js         (detalle por cat&id)
+└─ /.github
+   └─ /workflows
+      └─ deploy.yml          (GitHub Actions para Pages)
+
+5) Contenidos y convenciones
+5.1 package.json
+
+Scripts:
+
+"dev": "vite"
+
+"build": "vite build"
+
+"preview": "vite preview"
+
+Dependencias de producción: ninguna (solo Bootstrap por CDN).
+
+DevDependencies: vite.
+
+Nombre de paquete y versión razonables.
+
+5.2 vite.config.js
+
+Configurar base: "/REPO_NAME/" (con comentario indicando reemplazar REPO_NAME por el nombre real del repositorio).
+
+Exportar configuración estándar de Vite.
+
+Incluir build.outDir = "dist".
+
+5.3 HTML (tres páginas)
+
+Incluir Bootstrap 5 por CDN (CSS y JS), y src/css/theme.css.
+
+Navbar común (inyectado por navbar.js en un contenedor, o renderizado inline si lo prefieres, pero el JS debe adjuntar el comportamiento del buscador).
+
+Colores: aplicar clases y utilidades; y en theme.css redefinir estilos (p. ej., botones, links, badges) usando variables CSS.
+
+Favicons/OG: deja placeholders.
+
+index.html (Home)
+
+Hero con nombre + slogan.
+
+Carrusel “Novedades” → muestra el último producto (último elemento del array) de cada JSON. Si una categoría no tiene productos, se omite.
+
+Menú de categorías (cards) con enlace a resultados.html?cat=<categoria>.
+
+resultados.html
+
+Zona para título dinámico (por búsqueda o por categoría).
+
+Grid de tarjetas (imagen principal = primer elemento de imagenes[]; si no hay, placeholder).
+
+Componente de paginación (10 por página), reflejando y leyendo page en URL.
+
+producto.html
+
+Título con nombre.
+
+Galería simple (imagen grande principal + miniaturas clicables).
+
+Descripción.
+
+Botón “Consultar por WhatsApp” que abre la URL con el nombre del producto URL-encoded en el mensaje.
+
+Manejo de “no encontrado”.
+
+5.4 src/css/theme.css
+
+Definir variables:
+
+:root {
+  --color-primary: #06aeef;
+  --color-secondary: #eb2690;
+}
+
+
+Ajustar componentes Bootstrap (sin romper su CDN):
+
+.btn-primary, .text-primary, .bg-primary usando --color-primary.
+
+.btn-secondary, .text-secondary, .bg-secondary usando --color-secondary.
+
+Reglas responsivas mínimas si hicieran falta.
+
+5.5 src/js/config.js
+
+Exportar:
+
+TIENDA_NOMBRE = "CELL Y VARIEDADES L Y S"
+
+TIENDA_SLOGAN = "Servicio técnico celular, papelería y fotocopias"
+
+CATEGORIAS = ["cargadores","celulares","accesorios-celulares","computadores","aires-acondicionados","televisores","equipos-sonido","otros"]
+
+DATA_BASE_PATH = "/REPO_NAME/data" (coherente con vite.config.js y GitHub Pages Project Site; comentar reemplazo de REPO_NAME)
+
+WHATSAPP_BASE = "https://wa.me/573244765664?text="
+
+Utiliza estas constantes en el resto del código.
+
+5.6 src/js/utils.js
+
+Helpers:
+
+getParam(name) para URLSearchParams.
+
+encode(str) (encodeURIComponent).
+
+stripAccents(str) (normalización para búsqueda).
+
+paginate(array, page, perPage) devuelve { items, page, totalPages }.
+
+Selectores rápidos qs, qsa.
+
+principalDeImagenes(imagenes) que devuelve la primera o un placeholder.
+
+5.7 src/js/fetchers.js
+
+async function fetchCategoria(cat) → GET /data/<cat>.json (desde public/ en tiempo de ejecución).
+
+async function fetchTodasCategorias() → carga concurrente de todos los JSON, devuelve un objeto { cat: productos[] }. Maneja errores por categoría sin romper el total.
+
+5.8 src/js/search.js
+
+Índice en memoria:
+
+Construir al primer uso del buscador global.
+
+Producto indexado por nombre normalizado con stripAccents (también normaliza el query).
+
+Búsqueda por subcadena (case-insensitive), devolviendo una lista de {cat, producto}.
+
+5.9 src/js/render.js
+
+Funciones puras para:
+
+renderCard({cat, producto}) → tarjeta Bootstrap con imagen, nombre, y link a detalle producto.html?cat=<cat>&id=<id>.
+
+renderGrid(list) → pinta las tarjetas.
+
+renderPagination({page, totalPages, baseUrl, params}) → controles y enlaces con page en query string.
+
+renderCarrusel(novedades) → usa el último producto de cada categoría (si existe).
+
+renderGaleria(imagenes) → galería en detalle.
+
+whatsAppHref(nombre) → WHATSAPP_BASE + encode("Cordial saludo, me interesa el producto " + nombre).
+
+5.10 src/js/navbar.js
+
+Inyecta navbar con:
+
+Marca (nombre tienda).
+
+Menú “Categorías” → enlaces a resultados.html?cat=<categoria>.
+
+Form de búsqueda global → resultados.html?q=<texto>.
+
+aria-label="Buscar productos" en el <input> del buscador.
+
+5.11 Entradas por página
+
+src/js/home.js
+
+Cargar todas las categorías, tomar último de cada arreglo, componer array novedades (omitiendo vacíos) y renderizar carrusel.
+
+Renderizar grid de categorías.
+
+src/js/resultados.js
+
+Leer q y cat.
+
+Si hay q: si no existe índice, construirlo con fetchTodasCategorias(). Buscar, ordenar alfabéticamente por nombre, paginar a 10.
+
+Si hay cat: cargar solo la categoría, ordenar alfabéticamente, paginar a 10.
+
+Renderizar título contextual (“Resultados para…” o “Categoría: …”).
+
+Renderizar paginación con page.
+
+src/js/producto.js
+
+Leer cat e id.
+
+Cargar JSON de cat, localizar por id.
+
+Renderizar nombre, descripción, galería y CTA WhatsApp.
+
+6) Datos de ejemplo
+
+En cada JSON de public/data/*.json, incluye 1 producto de ejemplo, cumpliendo el esquema.
+
+Genera imágenes de ejemplo (pueden ser placeholders locales) en public/assets/img/<categoria>/<slug>/.
+
+Asegúrate de que los paths en imagenes[] existan para que el sitio compile y muestre algo.
+
+7) GitHub Pages (Project Site) + Vite
+
+vite.config.js: base: "/REPO_NAME/" (comentado para que el usuario reemplace REPO_NAME por el nombre real del repo).
+
+Workflow /.github/workflows/deploy.yml:
+
+Disparador: push a main.
+
+Pasos:
+
+Checkout
+
+Setup Node LTS
+
+npm ci
+
+npm run build
+
+Deploy a gh-pages con un action estándar (p. ej., JamesIves/github-pages-deploy-action o similar) publicando la carpeta dist/.
+
+Configurar permisos adecuados para Pages.
+
+8) README.md (obligatorio)
+
+Incluye:
+
+Requisitos previos (Node LTS).
+
+Pasos de instalación:
+
+npm ci
+npm run dev
+
+
+Build:
+
+npm run build
+npm run preview
+
+
+Configuración de Project Site:
+
+Reemplazar REPO_NAME en vite.config.js y en src/js/config.js (DATA_BASE_PATH).
+
+Estructura de carpetas (explicación breve).
+
+Formato JSON y cómo añadir/editar productos.
+
+Imágenes locales y rutas relativas.
+
+Parámetros de URL:
+
+producto.html?cat=<categoria>&id=<slug>
+
+resultados.html?q=<texto>&page=<n>
+
+resultados.html?cat=<categoria>&page=<n>
+
+Notas:
+
+Sin precios.
+
+Sin backend.
+
+CORS: todos los JSON/imágenes deben servirse desde el mismo repo.
+
+Accesibilidad: alt y aria-label ya integrados.
+
+9) Calidad y buenas prácticas
+
+Código modular y comentado.
+
+Manejo de errores de red (try/catch) y estados vacíos (mensajes amigables).
+
+No bloquear UI: mostrar indicadores de carga cuando se esperan datos.
+
+Evitar dependencias innecesarias.
+
+Cumplir con normas de formateo (identación consistente) y nombres semánticos.
+
+10) Entregables finales
+
+Al finalizar, entrega todos los archivos mencionados con su contenido completo (HTML, CSS, JS, JSON de ejemplo, workflow, vite.config, package.json y README). El proyecto debe poder:
+
+Levantarse con npm run dev.
+
+Construirse con npm run build.
+
+Previsualizarse con npm run preview.
+
+Desplegarse en GitHub Pages (Project Site) usando el workflow incluido, una vez reemplazado REPO_NAME.

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-computadores",
+    "nombre": "Portátil de Demostración",
+    "descripcion": "Computador portátil para tareas básicas.",
+    "imagenes": [
+      "assets/img/computadores/ejemplo-computadores/img1.svg"
+    ]
+  }
+]
+

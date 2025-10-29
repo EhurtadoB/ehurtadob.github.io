@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-cargadores",
+    "nombre": "Cargador Universal USB",
+    "descripcion": "Cargador universal para múltiples dispositivos.",
+    "imagenes": [
+      "assets/img/cargadores/ejemplo-cargadores/img1.svg"
+    ]
+  }
+]
+
