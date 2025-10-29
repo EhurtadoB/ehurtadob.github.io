@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-accesorios-celulares",
+    "nombre": "Funda Protectora",
+    "descripcion": "Funda protectora resistente para teléfonos.",
+    "imagenes": [
+      "assets/img/accesorios-celulares/ejemplo-accesorios-celulares/img1.svg"
+    ]
+  }
+]
+

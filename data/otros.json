@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-otros",
+    "nombre": "Producto Variado",
+    "descripcion": "Ejemplo de producto en categoría 'otros'.",
+    "imagenes": [
+      "assets/img/otros/ejemplo-otros/img1.svg"
+    ]
+  }
+]
+

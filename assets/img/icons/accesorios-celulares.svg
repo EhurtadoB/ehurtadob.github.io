@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Accesorios celulares">
+  <rect width="256" height="256" rx="24" fill="#06aeef"/>
+  <g fill="#fff">
+    <circle cx="92" cy="128" r="28"/>
+    <rect x="132" y="100" width="60" height="56" rx="10"/>
+  </g>
+  <text x="50%" y="230" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="16">Accesorios celulares</text>
+</svg>
+

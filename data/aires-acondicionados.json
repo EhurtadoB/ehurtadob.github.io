@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-aires-acondicionados",
+    "nombre": "Aire Acondicionado Compacto",
+    "descripcion": "Equipo compacto para climatización de espacios reducidos.",
+    "imagenes": [
+      "assets/img/aires-acondicionados/ejemplo-aires-acondicionados/img1.svg"
+    ]
+  }
+]
+

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "ejemplo-celulares",
+    "nombre": "Smartphone de Ejemplo",
+    "descripcion": "Equipo móvil con características básicas para demostración.",
+    "imagenes": [
+      "assets/img/celulares/ejemplo-celulares/un smartphone modern.png"
+    ]
+  }
+]
+
